@@ -3,8 +3,8 @@
 NOTE: This is a sort of manual deployment. It has a downtime due to build time.
 
 ```bash
+$ git checkout staging
 $ docker-compose -f docker-compose.staging.yml down
-$ git co staging
 $ git pull origin staging
 $ docker-compose -f docker-compose.staging.yml build
 $ docker-compose -f docker-compose.staging.yml run --rm app rails db:migrate
