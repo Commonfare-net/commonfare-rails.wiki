@@ -21,7 +21,7 @@ $ docker-compose -f docker-compose.staging.yml up -d
 ```bash
 $ git checkout master
 $ docker-compose -f docker-compose.production.yml down
-$ git pull origin production
+$ git pull origin master
 $ docker-compose -f docker-compose.production.yml build
 $ docker-compose -f docker-compose.production.yml run --rm app_production rails db:migrate
 $ docker-compose -f docker-compose.production.yml up -d
