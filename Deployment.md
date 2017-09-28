@@ -1,6 +1,6 @@
-# Staging
-
 NOTE: This is a sort of manual deployment. It has a downtime due to build time.
+
+# Staging
 
 - Step 1: copy `docker-compose.staging.yml` to staging machine
 - Step 2: do the following on staging machine
