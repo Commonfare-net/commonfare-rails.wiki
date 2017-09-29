@@ -7,7 +7,7 @@ NOTE: This is a sort of manual deployment. It may have a downtime due to build t
 
 ```bash
 $ git checkout staging
-$ docker-compose -f docker-compose.staging.yml down # not needed if there are no migrations
+$ docker-compose -f docker-compose.staging.yml down # needed if there are migrations or changes to assets
 $ git pull origin staging
 $ docker-compose -f docker-compose.staging.yml build
 $ docker-compose -f docker-compose.staging.yml run --rm app_staging rails db:migrate
@@ -20,7 +20,7 @@ $ docker-compose -f docker-compose.staging.yml up -d
 
 ```bash
 $ git checkout master
-$ docker-compose -f docker-compose.production.yml down # not needed if there are no migrations
+$ docker-compose -f docker-compose.production.yml down # needed if there are migrations or changes to assets
 $ git pull origin master
 $ docker-compose -f docker-compose.production.yml build
 $ docker-compose -f docker-compose.production.yml run --rm app_production rails db:migrate
