@@ -12,6 +12,8 @@ $ git pull origin staging
 $ docker-compose -f docker-compose.staging.yml build
 $ docker-compose -f docker-compose.staging.yml run --rm app_staging rails db:migrate
 $ docker-compose -f docker-compose.staging.yml up -d
+# Clean the Carrierwave cache
+$ docker-compose -f docker-compose.staging.yml run --rm app_staging rake carrierwave:clean_cached_files
 ```
 # Production
 
@@ -25,3 +27,5 @@ $ git pull origin master
 $ docker-compose -f docker-compose.production.yml build
 $ docker-compose -f docker-compose.production.yml run --rm app_production rails db:migrate
 $ docker-compose -f docker-compose.production.yml up -d
+# Clean the Carrierwave cache
+$ docker-compose -f docker-compose.staging.yml run --rm app_production rake carrierwave:clean_cached_files
