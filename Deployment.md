@@ -32,12 +32,12 @@ $ docker-compose -f docker-compose.production.yml run --rm app_production rake c
 ```
 
 # Troubleshooting
-## Empty webpack manifest
+### Empty webpack manifest
 Try to:
 * **exec** assets:precompile
 * down
 * up
 
-## After Gemfile update
+### After Gemfile update
 Try to:
 * **run --rm** bundle install
