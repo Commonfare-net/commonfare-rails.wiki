@@ -31,7 +31,7 @@ $ docker-compose -f docker-compose.production.yml up -d
 $ docker-compose -f docker-compose.production.yml run --rm app_production rake carrierwave:clean_cached_files
 ```
 
-# Troubleshhoting
+# Troubleshooting
 ## Empty webpack manifest
 Try to:
 * **exec** assets:precompile
