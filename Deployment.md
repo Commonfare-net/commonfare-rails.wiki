@@ -37,3 +37,7 @@ Try to:
 * **exec** assets:precompile
 * down
 * up
+
+## After Gemfile update
+Try to:
+* **run --rm** bundle install
