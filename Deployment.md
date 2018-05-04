@@ -29,3 +29,11 @@ $ docker-compose -f docker-compose.production.yml run --rm app_production rails 
 $ docker-compose -f docker-compose.production.yml up -d
 # Clean the Carrierwave cache
 $ docker-compose -f docker-compose.production.yml run --rm app_production rake carrierwave:clean_cached_files
+```
+
+# Troubleshhoting
+## Empty webpack manifest
+Try to:
+* **exec** assets:precompile
+* down
+* up
