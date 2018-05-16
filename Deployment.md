@@ -2,7 +2,7 @@ NOTE: This is a sort of manual deployment. It may have a downtime due to build t
 
 # Staging
 
-- Step 1: copy `docker-compose.staging.yml` to staging machine
+- Step 1: copy `docker-compose.staging.yml` and `Dockerfile.staging` to staging machine
 - Step 2: do the following on staging machine
 
 ```bash
@@ -17,7 +17,7 @@ $ docker-compose -f docker-compose.staging.yml run --rm app_staging rake carrier
 ```
 # Production
 
-- Step 1: copy `docker-compose.production.yml` to production machine
+- Step 1: copy `docker-compose.production.yml` and `Dockerfile.production` to production machine
 - Step 2: do the following on production machine
 
 ```bash
@@ -29,6 +29,12 @@ $ docker-compose -f docker-compose.production.yml run --rm app_production rails 
 $ docker-compose -f docker-compose.production.yml up -d
 # Clean the Carrierwave cache
 $ docker-compose -f docker-compose.production.yml run --rm app_production rake carrierwave:clean_cached_files
+```
+
+For 'ruby-only' deployments, do not *down*, just *build* and run
+
+```bash
+$ docker-compose -f docker-compose.production.yml up --no-deps -d app_production
 ```
 
 # Troubleshooting
