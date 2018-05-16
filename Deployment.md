@@ -31,7 +31,7 @@ $ docker-compose -f docker-compose.production.yml up -d
 $ docker-compose -f docker-compose.production.yml run --rm app_production rake carrierwave:clean_cached_files
 ```
 
-For 'ruby-only' deployments, do not *down*, just *build* and run
+For 'ruby-only' deployments, do not `down`, just `build` and run
 
 ```bash
 $ docker-compose -f docker-compose.production.yml up --no-deps -d app_production
