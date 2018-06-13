@@ -15,6 +15,13 @@ $ docker-compose -f docker-compose.staging.yml up -d
 # Clean the Carrierwave cache
 $ docker-compose -f docker-compose.staging.yml run --rm app_staging rake carrierwave:clean_cached_files
 ```
+
+For 'ruby-only' deployments, do not `down`, just `build` and run
+
+```bash
+$ docker-compose -f docker-compose.staging.yml up --no-deps -d app_staging
+```
+
 # Production
 
 - Step 1: copy `docker-compose.production.yml` and `Dockerfile.production` to production machine
