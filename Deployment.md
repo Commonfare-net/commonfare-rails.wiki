@@ -16,10 +16,10 @@ $ docker-compose -f docker-compose.staging.yml up -d
 $ docker-compose -f docker-compose.staging.yml run --rm app_staging rake carrierwave:clean_cached_files
 ```
 
-For 'ruby-only' deployments, do not `down`, just `build` and run
+For 'ruby-only' deployments, do not `down`, just `pull` and run
 
 ```bash
-$ docker-compose -f docker-compose.staging.yml up --no-deps -d app_staging
+$ docker-compose -f docker-compose.staging.yml up --no-deps --build -d app_staging
 ```
 
 # Production
@@ -38,10 +38,10 @@ $ docker-compose -f docker-compose.production.yml up -d
 $ docker-compose -f docker-compose.production.yml run --rm app_production rake carrierwave:clean_cached_files
 ```
 
-For 'ruby-only' deployments, do not `down`, just `build` and run
+For 'ruby-only' deployments, do not `down`, just `pull` and run
 
 ```bash
-$ docker-compose -f docker-compose.production.yml up --no-deps -d app_production
+$ docker-compose -f docker-compose.production.yml up --no-deps --build -d app_production
 ```
 
 # Troubleshooting
