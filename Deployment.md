@@ -12,14 +12,30 @@ $ git pull origin staging
 $ docker-compose -f docker-compose.staging.yml build
 $ docker-compose -f docker-compose.staging.yml run --rm app_staging rails db:migrate
 $ docker-compose -f docker-compose.staging.yml up -d
-# Clean the Carrierwave cache
-$ docker-compose -f docker-compose.staging.yml run --rm app_staging rake carrierwave:clean_cached_files
 ```
 
 For 'ruby-only' deployments, do not `down`, just `pull` and run
 
 ```bash
 $ docker-compose -f docker-compose.staging.yml up --no-deps --build -d app_staging
+```
+## Assets issues
+
+In case assets are not updated, try a `assets:precompile`
+
+```bash
+$ docker-compose -f docker-compose.staging.yml exec app_staging rake assets:precompile
+```
+
+or a `down`, `assets:precompile`, and `up -d`
+
+```bash
+$ docker-compose -f docker-compose.staging.yml run --rm app_staging rake assets:precompile
+```
+
+## Clean the Carrierwave cache
+```bash
+$ docker-compose -f docker-compose.staging.yml run --rm app_staging rake carrierwave:clean_cached_files
 ```
 
 # Production
@@ -34,14 +50,32 @@ $ git pull origin master
 $ docker-compose -f docker-compose.production.yml build
 $ docker-compose -f docker-compose.production.yml run --rm app_production rails db:migrate
 $ docker-compose -f docker-compose.production.yml up -d
-# Clean the Carrierwave cache
-$ docker-compose -f docker-compose.production.yml run --rm app_production rake carrierwave:clean_cached_files
 ```
 
 For 'ruby-only' deployments, do not `down`, just `pull` and run
 
 ```bash
 $ docker-compose -f docker-compose.production.yml up --no-deps --build -d app_production
+```
+
+## Assets issues
+
+In case assets are not updated, try a `assets:precompile`
+
+```bash
+$ docker-compose -f docker-compose.production.yml exec app_production rake assets:precompile
+```
+
+or a `down`, `assets:precompile`, and `up -d`
+
+```bash
+$ docker-compose -f docker-compose.production.yml run --rm app_production rake assets:precompile
+```
+
+## Clean the Carrierwave cache
+
+```bash
+$ docker-compose -f docker-compose.production.yml run --rm app_production rake carrierwave:clean_cached_files
 ```
 
 # Troubleshooting
