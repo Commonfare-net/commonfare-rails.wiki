@@ -14,7 +14,7 @@ Total # of Sellers (used also for other roles)
 Membership.where(group: oef, role: 'editor').count
 ```
 
-Number of people that activated the account or associated the ◎ wallet to an existing account on June 1st 2019
+\# of people that have activated the account or have associated their ◎ wallet to an existing account on June 1st 2019
 ```ruby
 oef.memberships.where('updated_at > ?', DateTime.new(2019, 6, 1, 0, 0, 0).in_time_zone).where('updated_at < ?', DateTime.new(2019, 6, 2, 0, 0, 0).in_time_zone).count
 ```
@@ -29,7 +29,7 @@ Total # of ◎ transactions
 Transaction.select {|t| t.to_wallet.currency == oltrino}.count
 ```
 
-Number of ◎ transactions before June 3rd 2019 at 2:00 am.
+\# of ◎ transactions before June 3rd 2019 at 2:00 am.
 ```ruby
 Transaction.where('created_at < ?', DateTime.new(2019, 6, 3, 2, 0, 0).in_time_zone).select {|t| t.to_wallet.currency == oltrino}.count
 ```
