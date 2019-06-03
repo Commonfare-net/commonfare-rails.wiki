@@ -24,6 +24,11 @@ Total # of ◎ transactions
 Transaction.select {|t| t.to_wallet.currency == oltrino}.count
 ```
 
+Number of ◎ transacions before June 3rd 2019 at 2:00 am.
+```ruby
+Transaction.where('created_at < ?', DateTime.new(2019, 6, 3, 2, 0, 0).in_time_zone).select {|t| t.to_wallet.currency == oltrino}.count
+```
+
 Total ◎ amount exchanged
 ```ruby
 Transaction.select {|t| t.to_wallet.currency == oltrino}.map(&:amount).reduce(&:+).to_f
